@@ -1,61 +1,40 @@
 # Totem
 
-The keymap layout is generated from [`config/totem.keymap`](config/totem.keymap)
-by the Draw ZMK keymaps workflow.
-
 ![Totem keymap layout](img/totem.svg)
 
-## Build and flash firmware
+## Build and flash
 
-1. Push your changes to GitHub or manually run the **Build ZMK firmware**
-   workflow from the repository's Actions tab.
-2. When the workflow succeeds, download and extract its firmware artifact. Use
-   the matching `totem_left` and `totem_right` UF2 files for the two halves.
-3. Connect one half over USB and put it into bootloader mode (typically by
-   double-tapping its reset button). On macOS, pass both firmware files to the
-   flashing helper in left-to-right order:
+Push to GitHub or run **Build ZMK firmware** from Actions, then download and
+extract the firmware artifact. Put each half in bootloader mode (usually
+double-tap Reset). On macOS, flash the matching UF2s left-to-right:
 
-   ```sh
-   ./scripts/flash-half /path/to/totem_left.uf2 /path/to/totem_right.uf2
-   ```
+```sh
+./scripts/flash-half /path/to/totem_left.uf2 /path/to/totem_right.uf2
+```
 
-   Flash each UF2 to its matching half. The helper waits for the bootloader
-   volume for each file, so put the other half into bootloader mode when it
-   waits. The volume defaults to `/Volumes/XIAO-SENSE`; set `KEYBOARD_MOUNT` if
-   yours is mounted elsewhere.
-4. On systems where the helper is unsupported, enter bootloader mode and copy
-   each matching UF2 file to that half's mounted bootloader drive.
+The helper uses `/Volumes/XIAO-SENSE` by default (`KEYBOARD_MOUNT` overrides
+this). Elsewhere, copy each UF2 to its half's mounted bootloader drive.
 
-## Bluetooth profiles
+## Bluetooth
 
-Hold **left Option + left Shift** together to access the Control layer. On that
-layer:
+Hold **left Option + left Shift** for the Control layer:
 
-- Press **BT_SEL 0–3** to select a profile (the profile numbers are zero-based).
-- Press **BT_CLR** to clear the pairing for the selected profile.
+- **BT_SEL 0–3** selects a profile; **BT_CLR** clears its pairing.
 
-To pair that profile again, also forget/remove the Totem from the host device's
-Bluetooth settings, then pair again from the host. **BT_CLR** only clears the
-selected profile; it does not erase the other profiles. See the [ZMK v0.3
-Bluetooth behavior docs](https://v0-3-branch.zmk.dev/docs/keymaps/behaviors/bluetooth)
-for details.
+To re-pair, also forget the Totem in the host's Bluetooth settings. [ZMK v0.3
+Bluetooth docs](https://v0-3-branch.zmk.dev/docs/keymaps/behaviors/bluetooth).
 
-## Full Bluetooth/settings reset
+## Full reset
 
-The build also produces a `settings_reset` UF2. Flash it to **both halves** to
-erase saved Bluetooth pairings and other persistent settings, then reflash the
-normal firmware:
+The build artifact includes a `settings_reset` UF2. To erase all saved
+settings, flash it to both halves, then reflash the regular firmware. Enter
+bootloader mode for each half in order:
 
-1. Put a half into bootloader mode and run
-   `./scripts/flash-half /path/to/settings_reset.uf2`. Repeat with the other
-   half, using the same reset UF2.
-2. Reflash the regular firmware: run
-   `./scripts/flash-half /path/to/totem_left.uf2` for the left half and
-   `./scripts/flash-half /path/to/totem_right.uf2` for the right, putting each
-   half into bootloader mode before flashing.
-3. Reset both halves at the same time so they pair with each other.
-4. Forget/remove the Totem from your host's Bluetooth settings, then pair it
-   again.
+```sh
+./scripts/flash-half /path/to/settings_reset.uf2 /path/to/settings_reset.uf2
+./scripts/flash-half /path/to/totem_left.uf2 /path/to/totem_right.uf2
+```
 
-This wipes more than host pairings, so you will need to re-pair the halves too.
-See the [ZMK v0.3 split-keyboard reset procedure](https://v0-3-branch.zmk.dev/docs/troubleshooting/connection-issues).
+This also resets the split connection. Reset both halves together afterward,
+then forget the Totem on your host and pair again. [ZMK split-keyboard reset
+guide](https://v0-3-branch.zmk.dev/docs/troubleshooting/connection-issues).
