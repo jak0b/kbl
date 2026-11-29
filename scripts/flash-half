@@ -18,14 +18,17 @@ fi
 # KEYBOARD_MOUNT=/Volumes/OTHER_VOLUME ./scripts/flash-half firmware.uf2
 keyboard_mount="${KEYBOARD_MOUNT:-/Volumes/XIAO-SENSE}"
 
-for fw_file in "$@"; do
+fw_files=("$@")
+
+for fw_file in "${fw_files[@]}"; do
   if [[ ! -f "$fw_file" ]]; then
     eprintf '%s is not a valid path to a file\n' "$fw_file"
     exit 1
   fi
 done
 
-for fw_file in "$@"; do
+for index in "${!fw_files[@]}"; do
+  fw_file="${fw_files[$index]}"
   printf 'Flashing: %s...\n' "$fw_file"
 
   counter=0
@@ -42,6 +45,21 @@ for fw_file in "$@"; do
 
   cp "$fw_file" "$keyboard_mount/"
   sleep 1
+
+  # For multiple files, wait for the UF2 device to reboot/eject before
+  # accepting the next mount, so the next image isn't copied to this half.
+  if [[ $index -lt $((${#fw_files[@]} - 1)) ]]; then
+    counter=0
+    while [[ -d "$keyboard_mount" ]]; do
+      if [[ $counter -ge 120 ]]; then
+        eprintf 'Timed out waiting for %s to leave flashing mode\n' "$keyboard_mount"
+        exit 1
+      fi
+
+      sleep 1
+      ((counter += 1))
+    done
+  fi
 done
 
 printf 'Flashing is finished :)\n'
