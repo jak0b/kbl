@@ -1,0 +1,18 @@
+name: Draw ZMK keymaps
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "config/totem.keymap"
+      - ".drawer_config.yml"
+
+jobs:
+  draw:
+    uses: caksoylar/keymap-drawer/.github/workflows/draw-zmk.yml@main
+    permissions:
+      contents: write
+    with:
+      commit_message: "[Draw] ${{ github.event.head_commit.message }}"
+      keymap_patterns: "config/totem.keymap"
+      config_path: ".drawer_config.yml"
+      output_folder: "img"
