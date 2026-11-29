@@ -12,16 +12,17 @@ by the Draw ZMK keymaps workflow.
 2. When the workflow succeeds, download and extract its firmware artifact. Use
    the matching `totem_left` and `totem_right` UF2 files for the two halves.
 3. Connect one half over USB and put it into bootloader mode (typically by
-   double-tapping its reset button). On macOS, run the flashing helper with
-   that half's firmware, for example:
+   double-tapping its reset button). On macOS, pass both firmware files to the
+   flashing helper in left-to-right order:
 
    ```sh
-   ./scripts/flash-half /path/to/totem_left.uf2
+   ./scripts/flash-half /path/to/totem_left.uf2 /path/to/totem_right.uf2
    ```
 
-   Repeat for the other half with `totem_right.uf2`. Flash each UF2 to its
-   matching half. The helper waits for the bootloader volume, which defaults
-   to `/Volumes/XIAO-SENSE`; set `KEYBOARD_MOUNT` if yours is mounted elsewhere.
+   Flash each UF2 to its matching half. The helper waits for the bootloader
+   volume for each file, so put the other half into bootloader mode when it
+   waits. The volume defaults to `/Volumes/XIAO-SENSE`; set `KEYBOARD_MOUNT` if
+   yours is mounted elsewhere.
 4. On systems where the helper is unsupported, enter bootloader mode and copy
    each matching UF2 file to that half's mounted bootloader drive.
 
