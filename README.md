@@ -5,6 +5,26 @@ by the Draw ZMK keymaps workflow.
 
 ![Totem keymap layout](img/totem.svg)
 
+## Build and flash firmware
+
+1. Push your changes to GitHub or manually run the **Build ZMK firmware**
+   workflow from the repository's Actions tab.
+2. When the workflow succeeds, download and extract its firmware artifact. Use
+   the matching `totem_left` and `totem_right` UF2 files for the two halves.
+3. Connect one half over USB and put it into bootloader mode (typically by
+   double-tapping its reset button). On macOS, run the flashing helper with
+   that half's firmware, for example:
+
+   ```sh
+   ./scripts/flash-half /path/to/totem_left.uf2
+   ```
+
+   Repeat for the other half with `totem_right.uf2`. Flash each UF2 to its
+   matching half. The helper waits for the bootloader volume, which defaults
+   to `/Volumes/XIAO-SENSE`; set `KEYBOARD_MOUNT` if yours is mounted elsewhere.
+4. On systems where the helper is unsupported, enter bootloader mode and copy
+   each matching UF2 file to that half's mounted bootloader drive.
+
 ## Bluetooth profiles
 
 Hold **left Option + left Shift** together to access the Control layer. On that
