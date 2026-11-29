@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+function eprintf() { printf "$@" >&2; }
+
+if [[ "$(uname)" != "Darwin" ]]; then
+  eprintf 'Only Darwin is supported\n'
+  exit 1
+fi
+
+if [[ $# -eq 0 ]]; then
+  eprintf 'Usage: %s <firmware.uf2> [firmware.uf2 ...]\n' "$0"
+  exit 1
+fi
+
+# Override this if your bootloader volume has a different name:
+# KEYBOARD_MOUNT=/Volumes/OTHER_VOLUME ./scripts/flash-half firmware.uf2
+keyboard_mount="${KEYBOARD_MOUNT:-/Volumes/XIAO-SENSE}"
+
+for fw_file in "$@"; do
+  if [[ ! -f "$fw_file" ]]; then
+    eprintf '%s is not a valid path to a file\n' "$fw_file"
+    exit 1
+  fi
+done
+
+for fw_file in "$@"; do
+  printf 'Flashing: %s...\n' "$fw_file"
+
+  counter=0
+  until [[ -d "$keyboard_mount" ]]; do
+    if [[ $counter -ge 120 ]]; then
+      eprintf 'Timed out waiting for %s\n' "$keyboard_mount"
+      exit 1
+    fi
+
+    eprintf 'Keyboard is not in flashing mode\n'
+    sleep 1
+    ((counter += 1))
+  done
+
+  cp "$fw_file" "$keyboard_mount/"
+  sleep 1
+done
+
+printf 'Flashing is finished :)\n'
