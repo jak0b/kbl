@@ -9,7 +9,7 @@ def mount-is-directory [mount: string] {
 }
 
 def main [...fw_files: string] {
-  if (uname | str trim) != "Darwin" {
+  if (uname | get operating-system) != "Darwin" {
     print -e 'Only Darwin is supported'
     exit 1
   }
