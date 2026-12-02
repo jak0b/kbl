@@ -89,46 +89,46 @@
 
     lower_layer {
       bindings = <
-                &kp N0  &kp N2    &kp PLUS  &kp N4      &kp N6                   &none    &kp COLON  &kp TILDE  &kp SEMI  &none
-                &kp ESC &kp UNDER &kp MINUS &kp EQUAL   &kp N8                   &kp PIPE &kp LPAR   &kp LBKT   &kp LBRC  &kp LT
-        LTSHFT  &kp N1  &kp N3    &kp N5    &kp N7      &kp N9                   &none    &kp RPAR   &kp RBKT   &kp RBRC  &kp GT  RTSHFT
-                                            &lts 3 LALT &mo 1  &mt LTH   &mt RTH &mo 2    &kp RALT
+                &kp N0      &kp N2      &kp PLUS    &kp N4      &kp N6                      &none          &kp COLON    &kp TILDE      &kp SEMI    &none
+                &kp ESC     &kp UNDER   &kp MINUS   &kp EQUAL   &kp N8                      &kp PIPE       &kp LPAR     &kp LBKT       &kp LBRC    &kp LT
+        LTSHFT  &kp N1      &kp N3      &kp N5      &kp N7      &kp N9                      &none          &kp RPAR     &kp RBKT       &kp RBRC    &kp GT    RTSHFT
+                                                    &trans      &trans      &trans          &trans         &trans       &trans
       >;
     };
 
     raise_layer {
       bindings = <
-               &none     &kp AT    &kp HASH &kp PRCNT    &none                     &none        &kp AMPS   &kp ASTRK &kp CARET  &none
-               &kp EXCL  &kp GRAVE &kp DQT  &kp SQT      &kp DLLR                  &kp LEFT     &kp DOWN   &kp UP    &kp RIGHT  &none
-        LTSHFT &kp QMARK &none     &none    &none        &none                     &none        &none      &kp DEL   &kp COMMA  &kp BSLH  RTSHFT
-                                            &lts 3 LALT  &mo 1  &mt LTH   &mt RTH  &mo 2        &kp RALT
+                &none       &kp AT      &kp HASH    &kp PRCNT   &none                       &none          &kp AMPS     &kp ASTRK      &kp CARET   &none
+                &kp EXCL    &kp GRAVE   &kp DQT     &kp SQT     &kp DLLR                    &kp LEFT       &kp DOWN     &kp UP         &kp RIGHT   &none
+        LTSHFT  &kp QMARK   &none       &none       &none       &none                       &none          &none        &kp DEL        &kp COMMA   &kp BSLH  RTSHFT
+                                                    &trans      &trans      &trans          &trans         &trans       &trans
       >;
     };
 
     opt_layer {
       bindings = <
-                &none        &kp BRI_DN  &mkp MB4     &kp BRI_UP  &none                               &none          &none           &none        &none            &kp LS(LG(N3))
-                &kp PG_UP    &kp VOL_DN  &kp MUTE     &kp VOL_UP  &kp HOME                            &mmv MOVE_LEFT &mmv MOVE_DOWN  &mmv MOVE_UP &mmv MOVE_RIGHT  &kp LS(LG(N4))
-        LTSHFT  &kp PG_DN    &kp PREV    &kp PLPA     &kp NEXT    &kp END                             &msc SCRL_LEFT &msc SCRL_DOWN  &msc SCRL_UP &msc SCRL_RIGHT  &kp LS(LG(N5))  RTSHFT
-                                                      &lts 3 LALT &mo 1   &none            &mkp LCLK  &mkp MCLK      &mkp RCLK
+                &none       &kp BRI_DN  &mkp MB4    &kp BRI_UP  &none                       &none          &none        &none          &none       &kp LS(LG(N3))
+                &kp PG_UP   &kp VOL_DN  &kp MUTE    &kp VOL_UP  &kp HOME                    &mmv MOVE_LEFT &mmv MOVE_DOWN &mmv MOVE_UP &mmv MOVE_RIGHT &kp LS(LG(N4))
+        LTSHFT  &kp PG_DN   &kp PREV    &kp PLPA    &kp NEXT    &kp END                     &msc SCRL_LEFT &msc SCRL_DOWN &msc SCRL_UP &msc SCRL_RIGHT &kp LS(LG(N5))  RTSHFT
+                                                    &trans      &trans      &trans          &mkp LCLK      &mkp MCLK    &mkp RCLK
       >;
     };
 
     function_layer {
       bindings = <
-               &none   &kp F2   &none   &kp F4    &kp F6                     &none  &none            &none  &none  &none
-               &none   &kp F10  &kp F11 &kp F12   &kp F8                     &none  &kp LC(LA(DEL))  &none  &none  &none
-        &none  &kp F1  &kp F3   &kp F5  &kp F7    &kp F9                     &none  &none            &none  &none  &none  &none
-                                        &none     &none  &none        &none  &none  &none
+                &none       &kp F2      &none       &kp F4      &kp F6                      &none          &none           &none       &none       &none
+                &none       &kp F10     &kp F11     &kp F12     &kp F8                      &none          &kp LC(LA(DEL)) &none       &none       &none
+        &none   &kp F1      &kp F3      &kp F5      &kp F7      &kp F9                      &none          &none           &none       &none       &none     &none
+                                                    &none       &none       &none           &none          &none           &none
       >;
     };
 
     control_layer {
       bindings = <
-               &out OUT_USB  &kp EXT_BRI_DN &mkp MB5      &kp EXT_BRI_UP &out OUT_BLE               &none  &none  &none  &none  &none
-               &none         &bt BT_SEL 0   &bt BT_SEL 1  &bt BT_SEL 2   &bt BT_SEL 3               &none  &none  &none  &none  &none
-        &none  &none         &bt BT_DISC 0  &bt BT_DISC 1 &bt BT_DISC 2  &bt BT_DISC 3              &none  &none  &none  &none  &none  &none
-                                                          &none          &none  &bt BT_CLR          &none  &none  &none
+                &out OUT_USB &kp EXT_BRI_DN &mkp MB5      &kp EXT_BRI_UP &out OUT_BLE       &none          &none        &none          &none       &none
+                &none        &bt BT_SEL 0   &bt BT_SEL 1  &bt BT_SEL 2   &bt BT_SEL 3       &none          &none        &none          &none       &none
+        &none   &none        &bt BT_DISC 0  &bt BT_DISC 1 &bt BT_DISC 2  &bt BT_DISC 3      &none          &none        &none          &none       &none     &none
+                                                          &none          &none &bt BT_CLR   &none          &none        &none
       >;
     };
   };
