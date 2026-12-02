@@ -34,8 +34,15 @@
 };
 
 &mt {
-  tapping-term-ms = <160>;
-  quick-tap-ms = <200>;
+  flavor = "balanced";
+  tapping-term-ms = <175>;
+  quick-tap-ms = <175>;
+};
+
+&lt {
+  flavor = "balanced";
+  tapping-term-ms = <175>;
+  quick-tap-ms = <175>;
 };
 
 / {
@@ -56,7 +63,7 @@
       compatible = "zmk,behavior-hold-tap";
       #binding-cells = <2>;
       flavor = "tap-preferred";
-      tapping-term-ms = <160>;
+      tapping-term-ms = <175>;
       bindings = <&mo>, <&sk>;
       display-name = "Layer-Tap-Sticky";
     };
