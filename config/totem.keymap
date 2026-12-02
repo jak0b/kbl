@@ -48,10 +48,10 @@
 / {
   combos {
     compatible = "zmk,combos";
-    
+
     combo_momentary_layer {
       timeout-ms = <100>;
-      key-positions = <32 20>; // if Opt and Left Shift are pressed
+      key-positions = <32 34>; // Left Outer (Shift) + Left Inner (Opt/L3)
       bindings = <&mo 5>;
     };
   };
