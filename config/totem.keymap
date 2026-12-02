@@ -6,16 +6,13 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/behaviors.h>
 
-#define LTH LCTRL SPACE
-#define RTH LMETA RET
-
 #define VOL_UP C_VOL_UP
 #define VOL_DN C_VOL_DN
 #define MUTE   C_MUTE
 
-#define BRI_UP C_BRI_UP
+#define BRI_UP     C_BRI_UP
 #define EXT_BRI_UP LC(BRI_UP)
-#define BRI_DN C_BRI_DN
+#define BRI_DN     C_BRI_DN
 #define EXT_BRI_DN LC(BRI_DN)
 
 #define PLPA   C_PLAY_PAUSE
@@ -83,10 +80,10 @@
 
     base_layer {
       bindings = <
-                 &kp Q  &kp W  &kp E  &kp R       &kp T                   &kp Y   &kp U  &kp I    &kp O    &kp P
-                 &kp A  &kp S  &kp D  &kp F       &kp G                   &kp H   &kp J  &kp K    &kp L    &kp TAB
-        LTSHFT   &kp Z  &kp X  &kp C  &kp V       &kp B                   &kp N   &kp M  &kp BSPC &kp DOT  &kp FSLH  RTSHFT
-                                      &lts 3 LALT &mo 1 &mt LTH   &mt RTH &mo 2   &kp RALT
+                &kp Q       &kp W       &kp E       &kp R       &kp T                       &kp Y          &kp U        &kp I          &kp O       &kp P
+                &kp A       &kp S       &kp D       &kp F       &kp G                       &kp H          &kp J        &kp K          &kp L       &kp TAB
+        LTSHFT  &kp Z       &kp X       &kp C       &kp V       &kp B                       &kp N          &kp M        &kp COMMA      &kp DOT     &kp FSLH  RTSHFT
+                                                    &sk LSHIFT  &lt 1 BSPC  &lts 3 LALT     &mt LCTRL TAB  &lt 2 SPACE  &mt LMETA RET
       >;
     };
 
