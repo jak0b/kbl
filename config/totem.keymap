@@ -45,7 +45,7 @@
     combo_momentary_layer {
       timeout-ms = <100>;
       key-positions = <32 20>; // if Opt and Left Shift are pressed
-      bindings = <&mo 5>;
+      bindings = <&mo 6>;
     };
   };
 };
@@ -55,8 +55,8 @@
     compatible = "zmk,conditional-layers";
 
     function_layer {
-      if-layers = <1 2>;
-      then-layer = <4>;
+      if-layers = <2 3>;
+      then-layer = <5>;
     };
   };
 
@@ -68,7 +68,16 @@
                  &kp Q  &kp W  &kp E  &kp R       &kp T                   &kp Y   &kp U  &kp I    &kp O    &kp P
                  &kp A  &kp S  &kp D  &kp F       &kp G                   &kp H   &kp J  &kp K    &kp L    &kp TAB
         LTSHFT   &kp Z  &kp X  &kp C  &kp V       &kp B                   &kp N   &kp M  &kp BSPC &kp DOT  &kp FSLH  RTSHFT
-                                      &mo 3 &mo 1 &mt LTH   &mt RTH &mo 2   &sk RALT
+                                      &mo 4 &mo 2 &mt LTH   &mt RTH &mo 3   &mo 1
+      >;
+    };
+
+    homerow_mod_layer {
+      bindings = <
+                 &trans &trans &trans &trans &trans                  &trans &trans     &trans      &trans      &trans
+                 &trans &trans &trans &trans &trans                  &trans &sk RGUI  &sk RCTRL   &sk RALT    &sk RSHIFT
+        &trans   &trans &trans &trans &trans &trans                  &trans &trans     &trans      &trans      &trans &trans
+                                               &trans &trans &trans  &trans &trans     &trans
       >;
     };
 
